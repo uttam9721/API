@@ -332,6 +332,6 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-const User = mongoose.model("User", userSchema);
+const Profile = mongoose.model("Profile", userSchema);
 
-export default User;
+export default Profile;
