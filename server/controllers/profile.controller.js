@@ -46,6 +46,7 @@ export const createProfile = async (req, res) => {
           dateOfBirth,
           profileFor,
           bio,
+        //   bio,
           height,
           weight,
           maritalStatus,
