@@ -35,10 +35,11 @@ export const createProfile = async (req, res) => {
       partnerPreference,
     } = req.body;
 
-    const profile = await User.findByIdAndUpdate(
-      userId,
+    const profile = await Profile.findOneAndUpdate(
+      { user: userId },
       {
         $set: {
+          user: userId,
           firstName,
           lastName,
           username,
@@ -69,6 +70,7 @@ export const createProfile = async (req, res) => {
       },
       {
         new: true,
+        upsert: true,
         runValidators: true,
       }
     );
@@ -98,8 +100,11 @@ export const createProfile = async (req, res) => {
 
 export const getProfile = async(req,res)=>{
     try{
-        const userId=req.user.id;
-        const profile=await Profile.findOne({user:userId});
+        const userId = req.user?.id || req.params.id;
+        let profile = await Profile.findOne({ $or: [{ user: userId }, { _id: userId }] });
+        if (!profile) {
+            profile = await User.findById(userId);
+        }
         if(!profile){
             return res.status(404).json({message:"Profile not found",success:false});
         }
