@@ -1,9 +1,10 @@
 
-import User from "../models/user.model.js";
+import User from "../models/userModel.js";
+import Profile from "../models/profile.model.js";
 
 export const createProfile = async (req, res) => {
   try {
-    const userId = req.user.id;
+    const userId = req.user?.id || req.params.id;
 
     const {
       firstName,
@@ -46,7 +47,6 @@ export const createProfile = async (req, res) => {
           dateOfBirth,
           profileFor,
           bio,
-        //   bio,
           height,
           weight,
           maritalStatus,
@@ -93,3 +93,19 @@ export const createProfile = async (req, res) => {
     });
   }
 };
+
+
+
+export const getProfile = async(req,res)=>{
+    try{
+        const userId=req.user.id;
+        const profile=await Profile.findOne({user:userId});
+        if(!profile){
+            return res.status(404).json({message:"Profile not found",success:false});
+        }
+        res.status(200).json({message:"Profile fetched successfully",profile,success:true});
+
+    }catch(error){
+        res.json({message:"Internal server error",error:error.message,success:false});
+    }
+}
