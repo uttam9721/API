@@ -3,6 +3,7 @@ import connectDB from './config/db.js';
 // import {registerUser} from './controllers/user.controller.js';
 import userRoutes from './routes/user.routes.js';
 import profileRoutes from './routes/profile.routes.js';
+import userActionRoutes from './routes/userAction.routes.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 
 const app = express();
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', userRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/user', userActionRoutes);
 
 
 app.listen(PORT, () => {

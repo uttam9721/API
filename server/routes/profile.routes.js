@@ -1,12 +1,19 @@
 import express from 'express'
-import { getProfile,createProfile,deleteProfile } from '../controllers/profile.controller.js';
+import {
+  createProfile,
+  getProfile,
+  getAllProfiles,
+  updateProfile,
+  deleteProfile,
+} from '../controllers/profile.controller.js';
 
 const router = express.Router();
 
 router.post('/create/:id', createProfile);
-// router.get('/fetch/:id', getProfile);
+router.get('/all', getAllProfiles);
 router.get('/fetched/:id', getProfile);
-
+router.put('/update/:id', updateProfile);
+router.patch('/update/:id', updateProfile);
 router.delete('/deleted/:id', deleteProfile);
 
 
