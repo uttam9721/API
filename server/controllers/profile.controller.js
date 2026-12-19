@@ -5,11 +5,26 @@ import Profile from "../models/profile.model.js";
 export const createProfile = async (req, res) => {
   try {
     const userId = req.user?.id || req.params.id;
+    if (!userId) {
+      return res.status(400).json({
+        success: false,
+        message: "User ID is required",
+      });
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
 
     const {
       firstName,
       lastName,
       username,
+      email,
       phone,
       gender,
       dateOfBirth,
@@ -33,7 +48,7 @@ export const createProfile = async (req, res) => {
       interests,
       familyDetails,
       partnerPreference,
-    } = req.body ;
+    } = req.body || {};
 
     const profile = await Profile.findOneAndUpdate(
       { user: userId },
@@ -43,6 +58,7 @@ export const createProfile = async (req, res) => {
           firstName,
           lastName,
           username,
+          email: email || user.email,
           phone,
           gender,
           dateOfBirth,
@@ -68,11 +84,11 @@ export const createProfile = async (req, res) => {
           partnerPreference,
         },
       },
-      // {
-      //   new: true,
-      //   upsert: true,
-      //   runValidators: true,
-      // }
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+      }
     );
 
     if (!profile) {
